@@ -315,10 +315,25 @@
             text-align: center;
             padding: 1rem;
         }
+        /* Blurred, zoomed copy of the same photo fills the empty space */
+        .slide.has-img::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: var(--bg);
+            background-size: cover;
+            background-position: center;
+            filter: blur(22px) brightness(0.55);
+            transform: scale(1.3);
+            z-index: 0;
+        }
+        /* The real photo sits on top, fully visible (no cropping) */
         .slide img {
+            position: relative;
+            z-index: 1;
             width: 100%;
             height: 100%;
-            object-fit: cover;
+            object-fit: contain;
             display: block;
         }
         .slide .placeholder-label {
@@ -576,10 +591,10 @@
                     <div class="card-slider" data-slider>
                         <div class="slider-viewport">
                             <div class="slider-track">
-                                <div class="slide"><img src="images/gearbox/1.png" alt="2DOF robotic actuator gearbox, view 1"></div>
-                                <div class="slide"><img src="images/gearbox/2.png" alt="2DOF robotic actuator gearbox, view 2"></div>
-                                <div class="slide"><img src="images/gearbox/3.png" alt="2DOF robotic actuator gearbox, view 3"></div>
-                                <div class="slide"><img src="images/gearbox/4.png" alt="2DOF robotic actuator gearbox, view 4"></div>
+                                <div class="slide has-img" style="--bg:url('images/gearbox/1.png')"><img src="images/gearbox/1.png" alt="2DOF robotic actuator gearbox, view 1"></div>
+                                <div class="slide has-img" style="--bg:url('images/gearbox/2.png')"><img src="images/gearbox/2.png" alt="2DOF robotic actuator gearbox, view 2"></div>
+                                <div class="slide has-img" style="--bg:url('images/gearbox/3.png')"><img src="images/gearbox/3.png" alt="2DOF robotic actuator gearbox, view 3"></div>
+                                <div class="slide has-img" style="--bg:url('images/gearbox/4.png')"><img src="images/gearbox/4.png" alt="2DOF robotic actuator gearbox, view 4"></div>
                             </div>
                         </div>
                         <button class="slider-btn prev" type="button" aria-label="Previous image">&#8249;</button>
@@ -601,10 +616,10 @@
                     <div class="card-slider" data-slider>
                         <div class="slider-viewport">
                             <div class="slider-track">
-                                <div class="slide"><img src="images/bracket/1.png" alt="6g plexiglass load bracket, view 1"></div>
-                                <div class="slide"><img src="images/bracket/2.png" alt="6g plexiglass load bracket, view 2"></div>
-                                <div class="slide"><img src="images/bracket/3.png" alt="6g plexiglass load bracket, view 3"></div>
-                                <div class="slide"><img src="images/bracket/4.png" alt="6g plexiglass load bracket, view 4"></div>
+                                <div class="slide has-img" style="--bg:url('images/bracket/1.png')"><img src="images/bracket/1.png" alt="6g plexiglass load bracket, view 1"></div>
+                                <div class="slide has-img" style="--bg:url('images/bracket/2.png')"><img src="images/bracket/2.png" alt="6g plexiglass load bracket, view 2"></div>
+                                <div class="slide has-img" style="--bg:url('images/bracket/3.png')"><img src="images/bracket/3.png" alt="6g plexiglass load bracket, view 3"></div>
+                                <div class="slide has-img" style="--bg:url('images/bracket/4.png')"><img src="images/bracket/4.png" alt="6g plexiglass load bracket, view 4"></div>
                             </div>
                         </div>
                         <button class="slider-btn prev" type="button" aria-label="Previous image">&#8249;</button>
@@ -626,10 +641,10 @@
                     <div class="card-slider" data-slider>
                         <div class="slider-viewport">
                             <div class="slider-track">
-                                <div class="slide"><img src="images/lunabotics/1.png" alt="Lunabotics rover structures, view 1"></div>
-                                <div class="slide"><img src="images/lunabotics/2.png" alt="Lunabotics rover structures, view 2"></div>
-                                <div class="slide"><img src="images/lunabotics/3.png" alt="Lunabotics rover structures, view 3"></div>
-                                <div class="slide"><img src="images/lunabotics/4.png" alt="Lunabotics rover structures, view 4"></div>
+                                <div class="slide has-img" style="--bg:url('images/lunabotics/1.png')"><img src="images/lunabotics/1.png" alt="Lunabotics rover structures, view 1"></div>
+                                <div class="slide has-img" style="--bg:url('images/lunabotics/2.png')"><img src="images/lunabotics/2.png" alt="Lunabotics rover structures, view 2"></div>
+                                <div class="slide has-img" style="--bg:url('images/lunabotics/3.png')"><img src="images/lunabotics/3.png" alt="Lunabotics rover structures, view 3"></div>
+                                <div class="slide has-img" style="--bg:url('images/lunabotics/4.png')"><img src="images/lunabotics/4.png" alt="Lunabotics rover structures, view 4"></div>
                             </div>
                         </div>
                         <button class="slider-btn prev" type="button" aria-label="Previous image">&#8249;</button>
@@ -651,8 +666,8 @@
                     <div class="card-slider" data-slider>
                         <div class="slider-viewport">
                             <div class="slider-track">
-                                <div class="slide"><img src="images/machine-shop/1.png" alt="Machined tic-tac-toe board, view 1"></div>
-                                <div class="slide"><img src="images/machine-shop/2.png" alt="Machined tic-tac-toe board, view 2"></div>
+                                <div class="slide has-img" style="--bg:url('images/machine-shop/1.png')"><img src="images/machine-shop/1.png" alt="Machined tic-tac-toe board, view 1"></div>
+                                <div class="slide has-img" style="--bg:url('images/machine-shop/2.png')"><img src="images/machine-shop/2.png" alt="Machined tic-tac-toe board, view 2"></div>
                             </div>
                         </div>
                         <button class="slider-btn prev" type="button" aria-label="Previous image">&#8249;</button>
