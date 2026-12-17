@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mechanical &amp; Hardware Engineer | CMU</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-color: #0b1120;
+            --bg-elevated: #0f172a;
+            --card-bg: #111827;
+            --card-bg-alt: #1e293b;
+            --accent-color: #38bdf8;
+            --accent-dim: rgba(56, 189, 248, 0.12);
+            --accent-glow: rgba(56, 189, 248, 0.35);
+            --text-color: #f8fafc;
+            --text-soft: #e2e8f0;
+            --text-muted: #94a3b8;
+            --border-color: #1f2a3c;
+            --border-strong: #334155;
+
+            --font-head: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            --font-mono: "JetBrains Mono", "SF Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.65;
+            padding: 3rem 1.25rem;
+            /* Subtle engineering blueprint dot-grid + soft accent wash */
+            background-image:
+                radial-gradient(900px 500px at 85% -10%, rgba(56, 189, 248, 0.08), transparent 60%),
+                radial-gradient(circle at 1px 1px, rgba(148, 163, 184, 0.10) 1px, transparent 0);
+            background-size: auto, 26px 26px;
+            background-attachment: fixed;
+            -webkit-font-smoothing: antialiased;
+            text-rendering: optimizeLegibility;
+        }
+
+        .container { max-width: 1000px; margin: 0 auto; }
+
+        /* ---------- Header / Hero ---------- */
+        header {
+            position: relative;
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            background:
+                linear-gradient(180deg, rgba(30, 41, 59, 0.55), rgba(17, 24, 39, 0.35));
+            padding: 2.5rem 2rem;
+            margin-bottom: 3.5rem;
+            overflow: hidden;
+        }
+        /* Technical hairline accent across the top of the header */
+        header::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent-color), transparent);
+            opacity: 0.8;
+        }
+        /* Faint blueprint grid inside the header */
+        header::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(56, 189, 248, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(56, 189, 248, 0.05) 1px, transparent 1px);
+            background-size: 32px 32px;
+            mask-image: radial-gradient(600px 300px at 80% 20%, #000, transparent 75%);
+            -webkit-mask-image: radial-gradient(600px 300px at 80% 20%, #000, transparent 75%);
+            pointer-events: none;
+        }
+        header > * { position: relative; z-index: 1; }
+
+        .badge-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.25rem;
+        }
+        .badge {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            padding: 0.3rem 0.7rem;
+            border-radius: 999px;
+            border: 1px solid var(--border-strong);
+            color: var(--text-muted);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+        }
+        .badge-accent {
+            color: var(--accent-color);
+            border-color: var(--accent-glow);
+            background: var(--accent-dim);
+        }
+        .badge-status .dot {
+            width: 7px; height: 7px; border-radius: 50%;
+            background: #22c55e;
+            box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.18);
+        }
+
+        h1 {
+            font-family: var(--font-head);
+            font-size: clamp(2.1rem, 5vw, 3rem);
+            line-height: 1.08;
+            letter-spacing: -0.02em;
+            color: var(--text-color);
+            margin-bottom: 0.65rem;
+        }
+        .subtitle {
+            font-family: var(--font-mono);
+            font-size: 0.95rem;
+            color: var(--accent-color);
+            font-weight: 500;
+            letter-spacing: 0.01em;
+        }
+        .bio {
+            margin-top: 1.1rem;
+            color: var(--text-muted);
+            max-width: 60ch;
+            line-height: 1.7;
+        }
+
+        .links { margin-top: 1.75rem; display: flex; gap: 0.85rem; flex-wrap: wrap; }
+        .btn {
+            font-family: var(--font-body);
+            background-color: rgba(30, 41, 59, 0.6);
+            color: var(--text-soft);
+            padding: 0.65rem 1.25rem;
+            border-radius: 8px;
+            text-decoration: none;
+            border: 1px solid var(--border-strong);
+            font-size: 0.9rem;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+        }
+        .btn:hover {
+            border-color: var(--accent-color);
+            color: var(--text-color);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+        }
+        .btn-primary {
+            background-color: var(--accent-color);
+            color: #06121f;
+            font-weight: 600;
+            border-color: var(--accent-color);
+        }
+        .btn-primary:hover {
+            color: #06121f;
+            box-shadow: 0 8px 26px var(--accent-glow);
+        }
+
+        /* ---------- Sections ---------- */
+        section { margin-bottom: 3.5rem; }
+        .section-head { margin-bottom: 1.75rem; }
+        .section-index {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            color: var(--accent-color);
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            display: block;
+            margin-bottom: 0.4rem;
+        }
+        h2 {
+            font-family: var(--font-head);
+            font-size: 1.6rem;
+            letter-spacing: -0.01em;
+            border-left: 3px solid var(--accent-color);
+            padding-left: 0.85rem;
+            line-height: 1.2;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 1.5rem;
+        }
+
+        /* ---------- Project Cards ---------- */
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 1.25rem;
+            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+            display: flex;
+            flex-direction: column;
+        }
+        .card:hover {
+            transform: translateY(-3px);
+            border-color: var(--accent-glow);
+            box-shadow: 0 14px 34px rgba(2, 6, 23, 0.55);
+        }
+
+        /* Engineering media slot — 16:10 framed placeholder */
+        .card-img-placeholder {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 10;
+            border-radius: 10px;
+            margin-bottom: 1.1rem;
+            overflow: hidden;
+            background-color: #0a1322;
+            background-image:
+                linear-gradient(rgba(56, 189, 248, 0.07) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(56, 189, 248, 0.07) 1px, transparent 1px);
+            background-size: 22px 22px;
+            border: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            letter-spacing: 0.02em;
+            text-align: center;
+            padding: 1rem;
+        }
+        /* Blueprint corner brackets */
+        .card-img-placeholder::before,
+        .card-img-placeholder::after {
+            content: "";
+            position: absolute;
+            width: 18px; height: 18px;
+            border-color: var(--accent-color);
+            border-style: solid;
+            opacity: 0.5;
+            transition: opacity 0.25s ease;
+        }
+        .card-img-placeholder::before {
+            top: 8px; left: 8px;
+            border-width: 1px 0 0 1px;
+        }
+        .card-img-placeholder::after {
+            bottom: 8px; right: 8px;
+            border-width: 0 1px 1px 0;
+        }
+        .card:hover .card-img-placeholder::before,
+        .card:hover .card-img-placeholder::after { opacity: 1; }
+
+        .placeholder-label {
+            display: inline-block;
+            padding: 0.4rem 0.75rem;
+            border: 1px dashed var(--border-strong);
+            border-radius: 6px;
+            background: rgba(11, 17, 32, 0.6);
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+        .card:hover .placeholder-label {
+            transform: scale(1.04);
+            border-color: var(--accent-glow);
+        }
+
+        .card-meta {
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.6rem;
+        }
+        .card-meta .pill {
+            color: var(--accent-color);
+            background: var(--accent-dim);
+            border: 1px solid var(--accent-glow);
+            border-radius: 999px;
+            padding: 0.1rem 0.55rem;
+        }
+        .card h3 {
+            font-family: var(--font-head);
+            margin-bottom: 0.5rem;
+            font-size: 1.22rem;
+            letter-spacing: -0.01em;
+            line-height: 1.25;
+        }
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.92rem;
+            margin-bottom: 1.1rem;
+            flex-grow: 1;
+        }
+
+        .tag-list { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+        .tag {
+            font-family: var(--font-mono);
+            background: rgba(11, 17, 32, 0.8);
+            color: var(--accent-color);
+            font-size: 0.72rem;
+            padding: 0.25rem 0.6rem;
+            border-radius: 5px;
+            border: 1px solid var(--border-strong);
+            transition: border-color 0.2s ease, color 0.2s ease;
+        }
+        .card:hover .tag { border-color: var(--border-color); }
+
+        /* ---------- Technical Capabilities ---------- */
+        .skills-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 0;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 0;
+            overflow: hidden;
+        }
+        .skill-category {
+            padding: 1.6rem 1.5rem;
+            border-right: 1px solid var(--border-color);
+        }
+        .skill-category:last-child { border-right: none; }
+        .skill-category h4 {
+            font-family: var(--font-head);
+            color: var(--text-color);
+            font-size: 1.02rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+        .skill-category h4 .marker {
+            width: 10px; height: 10px;
+            border-radius: 2px;
+            background: var(--accent-color);
+            box-shadow: 0 0 10px var(--accent-glow);
+            flex-shrink: 0;
+        }
+        .skill-category ul { list-style: none; color: var(--text-muted); font-size: 0.9rem; }
+        .skill-category li {
+            margin-bottom: 0.55rem;
+            padding-left: 1.1rem;
+            position: relative;
+            font-family: var(--font-mono);
+            font-size: 0.82rem;
+            letter-spacing: 0.01em;
+        }
+        .skill-category li::before {
+            content: "›";
+            position: absolute;
+            left: 0;
+            color: var(--accent-color);
+            font-weight: 600;
+        }
+        .skill-category li:last-child { margin-bottom: 0; }
+
+        /* ---------- Footer ---------- */
+        footer {
+            border-top: 1px solid var(--border-color);
+            padding-top: 1.5rem;
+            color: var(--text-muted);
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            letter-spacing: 0.03em;
+        }
+
+        /* ---------- Accessibility ---------- */
+        :focus-visible {
+            outline: 2px solid var(--accent-color);
+            outline-offset: 3px;
+            border-radius: 6px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * { transition: none !important; scroll-behavior: auto !important; }
+        }
+
+        /* ---------- Responsive ---------- */
+        @media (max-width: 640px) {
+            body { padding: 1.75rem 1rem; }
+            header { padding: 1.75rem 1.4rem; }
+            .links { gap: 0.6rem; }
+            .btn { flex: 1 1 auto; justify-content: center; }
+            .skill-category { border-right: none; border-bottom: 1px solid var(--border-color); }
+            .skill-category:last-child { border-bottom: none; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="badge-row">
+                <span class="badge badge-accent">Carnegie Mellon University</span>
+                <span class="badge">B.S. Mechanical Engineering</span>
+                <span class="badge badge-status"><span class="dot" aria-hidden="true"></span>Open to Hardware Roles</span>
+            </div>
+            <h1>Hardware Mechanism Designer</h1>
+            <div class="subtitle">Robotic Actuation &middot; Precision Gearboxes &middot; CAD / FEA</div>
+            <p class="bio">
+                Specializing in robotic actuation, precision gearboxes, dynamic load analysis, and rapid CAD modeling. Live Autodesk Design Slam Champion and F1 in Schools National Champion.
+            </p>
+            <div class="links">
+                <a href="mailto:your-email@andrew.cmu.edu" class="btn btn-primary">Email Me</a>
+                <a href="#" class="btn">Download Resume (PDF)</a>
+                <a href="https://linkedin.com" target="_blank" rel="noopener" class="btn">LinkedIn</a>
+            </div>
+        </header>
+
+        <section aria-labelledby="projects-heading">
+            <div class="section-head">
+                <span class="section-index">01 / Portfolio</span>
+                <h2 id="projects-heading">Featured Engineering Projects</h2>
+            </div>
+            <div class="grid">
+                <!-- Project 1 -->
+                <article class="card">
+                    <div class="card-img-placeholder">
+                        <span class="placeholder-label">[ Insert CAD Render / Explosion View ]</span>
+                    </div>
+                    <div class="card-meta"><span class="pill">CAD</span><span>Mechanism Design</span></div>
+                    <h3>2DOF Robotic Actuator Gearbox</h3>
+                    <p>Designed custom modular gearboxes in Fusion 360 for high-torque robotic actuation. Optimized reduction ratios to minimize backlash and ran 3D printed tolerance stackup tests.</p>
+                    <div class="tag-list">
+                        <span class="tag">Fusion 360</span>
+                        <span class="tag">DFM/DFA</span>
+                        <span class="tag">3D Printing</span>
+                        <span class="tag">GD&amp;T</span>
+                    </div>
+                </article>
+                <!-- Project 2 -->
+                <article class="card">
+                    <div class="card-img-placeholder">
+                        <span class="placeholder-label">[ Insert FEA Stress Plot Image ]</span>
+                    </div>
+                    <div class="card-meta"><span class="pill">FEA</span><span>Structural Analysis</span></div>
+                    <h3>Miniature F1 Aerodynamic Chassis</h3>
+                    <p>Executed structural FEA in ANSYS to verify integrity under peak acceleration forces while cutting vehicle mass. Led CAD protocols across a multi-person design team.</p>
+                    <div class="tag-list">
+                        <span class="tag">ANSYS FEA</span>
+                        <span class="tag">CFD</span>
+                        <span class="tag">SolidWorks</span>
+                        <span class="tag">CNC Machining</span>
+                    </div>
+                </article>
+                <!-- Project 3 -->
+                <article class="card">
+                    <div class="card-img-placeholder">
+                        <span class="placeholder-label">[ Insert Autodesk Slam Model ]</span>
+                    </div>
+                    <div class="card-meta"><span class="pill">AWARD</span><span>Live Competition</span></div>
+                    <h3>Autodesk Design Slam Winner</h3>
+                    <p>Won the live, timed Fusion 360 parametric modeling competition at Autodesk University (Las Vegas) against professional engineers and industry veterans.</p>
+                    <div class="tag-list">
+                        <span class="tag">Live Parametric Modeling</span>
+                        <span class="tag">Fusion 360</span>
+                        <span class="tag">Rapid Surfacing</span>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section aria-labelledby="skills-heading">
+            <div class="section-head">
+                <span class="section-index">02 / Toolset</span>
+                <h2 id="skills-heading">Technical Capabilities</h2>
+            </div>
+            <div class="skills-list">
+                <div class="skill-category">
+                    <h4><span class="marker" aria-hidden="true"></span>CAD &amp; Simulation</h4>
+                    <ul>
+                        <li>Fusion 360 &amp; SolidWorks</li>
+                        <li>Autodesk Inventor</li>
+                        <li>ANSYS FEA &amp; CFD</li>
+                        <li>Dynamic Load Analysis</li>
+                    </ul>
+                </div>
+                <div class="skill-category">
+                    <h4><span class="marker" aria-hidden="true"></span>Fabrication &amp; Hands-On</h4>
+                    <ul>
+                        <li>CNC Machining</li>
+                        <li>Precision GD&amp;T</li>
+                        <li>FDM / SLA 3D Printing</li>
+                        <li>Manual Knee Mill</li>
+                    </ul>
+                </div>
+                <div class="skill-category">
+                    <h4><span class="marker" aria-hidden="true"></span>Electronics &amp; Software</h4>
+                    <ul>
+                        <li>Python (Algorithms &amp; CS)</li>
+                        <li>MATLAB (Linear Algebra)</li>
+                        <li>Arduino &amp; Circuit Design</li>
+                        <li>Sensor Integration</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            &copy; 2026 &middot; Hardware Mechanism Designer &middot; Carnegie Mellon University
+        </footer>
+    </div>
+</body>
+</html>
