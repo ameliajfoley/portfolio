@@ -87,6 +87,51 @@
         }
         header > * { position: relative; z-index: 1; }
 
+        .header-main {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+        .header-text { flex: 1 1 auto; min-width: 0; }
+
+        .profile-photo {
+            position: relative;
+            flex: 0 0 auto;
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 2px solid var(--border-strong);
+            background: #0a1322;
+            box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.08);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .profile-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        /* Fallback label shows only if the image is missing/broken */
+        .profile-fallback {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0.5rem;
+            font-family: var(--font-mono);
+            font-size: 0.62rem;
+            color: var(--text-muted);
+            background: #0a1322;
+            z-index: -1;
+        }
+
         .badge-row {
             display: flex;
             flex-wrap: wrap;
@@ -475,6 +520,10 @@
         @media (max-width: 640px) {
             body { padding: 1.75rem 1rem; }
             header { padding: 1.75rem 1.4rem; }
+            .header-main { flex-direction: column; text-align: center; gap: 1.25rem; }
+            .header-main .badge-row,
+            .header-main .links { justify-content: center; }
+            .header-main .bio { margin-left: auto; margin-right: auto; }
             .links { gap: 0.6rem; }
             .btn { flex: 1 1 auto; justify-content: center; }
             .skill-category { border-right: none; border-bottom: 1px solid var(--border-color); }
@@ -490,20 +539,29 @@
 <body>
     <div class="container">
         <header>
-            <div class="badge-row">
-                <span class="badge badge-accent">Carnegie Mellon University</span>
-                <span class="badge">B.S. Mechanical Engineering</span>
-                <span class="badge badge-status"><span class="dot" aria-hidden="true"></span>Open to Hardware Roles</span>
-            </div>
-            <h1>Hardware Mechanism Designer</h1>
-            <div class="subtitle">Robotic Actuation &middot; Precision Gearboxes &middot; CAD / FEA</div>
-            <p class="bio">
-                Specializing in robotic actuation, precision gearboxes, dynamic load analysis, and rapid CAD modeling. Live Autodesk Design Slam Champion and F1 in Schools National Champion.
-            </p>
-            <div class="links">
-                <a href="mailto:your-email@andrew.cmu.edu" class="btn btn-primary">Email Me</a>
-                <a href="#" class="btn">Download Resume (PDF)</a>
-                <a href="https://linkedin.com" target="_blank" rel="noopener" class="btn">LinkedIn</a>
+            <div class="header-main">
+                <div class="profile-photo">
+                    <img src="images/profile/amelia-foley.jpg" alt="Amelia (Millie) Foley">
+                    <span class="profile-fallback">[ Add profile photo ]</span>
+                </div>
+                <div class="header-text">
+                    <div class="badge-row">
+                        <span class="badge badge-accent">Carnegie Mellon University</span>
+                        <span class="badge">Mechanical Engineering, Sophomore</span>
+                        <span class="badge">Minor in Robotics</span>
+                        <span class="badge badge-status"><span class="dot" aria-hidden="true"></span>Open to Hardware Roles</span>
+                    </div>
+                    <h1>Amelia (Millie) Foley</h1>
+                    <div class="subtitle">Hardware Mechanism Designer &middot; Robotic Actuation &middot; CAD / FEA</div>
+                    <p class="bio">
+                        Mechanical Engineering sophomore at Carnegie Mellon University with a minor in Robotics. Specializing in robotic actuation, precision gearboxes, dynamic load analysis, and rapid CAD modeling. Live Autodesk Design Slam Champion and F1 in Schools National Champion.
+                    </p>
+                    <div class="links">
+                        <a href="mailto:your-email@andrew.cmu.edu" class="btn btn-primary">Email Me</a>
+                        <a href="#" class="btn">Download Resume (PDF)</a>
+                        <a href="https://linkedin.com" target="_blank" rel="noopener" class="btn">LinkedIn</a>
+                    </div>
+                </div>
             </div>
         </header>
 
@@ -518,10 +576,10 @@
                     <div class="card-slider" data-slider>
                         <div class="slider-viewport">
                             <div class="slider-track">
-                                <div class="slide"><span class="placeholder-label">[ Insert CAD Render / Explosion View ]</span></div>
-                                <div class="slide"><span class="placeholder-label">[ Photo 2 ]</span></div>
-                                <div class="slide"><span class="placeholder-label">[ Photo 3 ]</span></div>
-                                <div class="slide"><span class="placeholder-label">[ Photo 4 ]</span></div>
+                                <div class="slide"><img src="images/gearbox/1.png" alt="2DOF robotic actuator gearbox, view 1"></div>
+                                <div class="slide"><img src="images/gearbox/2.png" alt="2DOF robotic actuator gearbox, view 2"></div>
+                                <div class="slide"><img src="images/gearbox/3.png" alt="2DOF robotic actuator gearbox, view 3"></div>
+                                <div class="slide"><img src="images/gearbox/4.png" alt="2DOF robotic actuator gearbox, view 4"></div>
                             </div>
                         </div>
                         <button class="slider-btn prev" type="button" aria-label="Previous image">&#8249;</button>
@@ -543,10 +601,10 @@
                     <div class="card-slider" data-slider>
                         <div class="slider-viewport">
                             <div class="slider-track">
-                                <div class="slide"><span class="placeholder-label">[ Insert Plexiglass Bracket Photo / Load Test ]</span></div>
-                                <div class="slide"><span class="placeholder-label">[ Photo 2 ]</span></div>
-                                <div class="slide"><span class="placeholder-label">[ Photo 3 ]</span></div>
-                                <div class="slide"><span class="placeholder-label">[ Photo 4 ]</span></div>
+                                <div class="slide"><img src="images/bracket/1.png" alt="6g plexiglass load bracket, view 1"></div>
+                                <div class="slide"><img src="images/bracket/2.png" alt="6g plexiglass load bracket, view 2"></div>
+                                <div class="slide"><img src="images/bracket/3.png" alt="6g plexiglass load bracket, view 3"></div>
+                                <div class="slide"><img src="images/bracket/4.png" alt="6g plexiglass load bracket, view 4"></div>
                             </div>
                         </div>
                         <button class="slider-btn prev" type="button" aria-label="Previous image">&#8249;</button>
@@ -568,10 +626,10 @@
                     <div class="card-slider" data-slider>
                         <div class="slider-viewport">
                             <div class="slider-track">
-                                <div class="slide"><span class="placeholder-label">[ Insert Rover Structure CAD / MATLAB Plot ]</span></div>
-                                <div class="slide"><span class="placeholder-label">[ Photo 2 ]</span></div>
-                                <div class="slide"><span class="placeholder-label">[ Photo 3 ]</span></div>
-                                <div class="slide"><span class="placeholder-label">[ Photo 4 ]</span></div>
+                                <div class="slide"><img src="images/lunabotics/1.png" alt="Lunabotics rover structures, view 1"></div>
+                                <div class="slide"><img src="images/lunabotics/2.png" alt="Lunabotics rover structures, view 2"></div>
+                                <div class="slide"><img src="images/lunabotics/3.png" alt="Lunabotics rover structures, view 3"></div>
+                                <div class="slide"><img src="images/lunabotics/4.png" alt="Lunabotics rover structures, view 4"></div>
                             </div>
                         </div>
                         <button class="slider-btn prev" type="button" aria-label="Previous image">&#8249;</button>
@@ -593,10 +651,8 @@
                     <div class="card-slider" data-slider>
                         <div class="slider-viewport">
                             <div class="slider-track">
-                                <div class="slide"><span class="placeholder-label">[ Insert Machined Tic-Tac-Toe Board Photo ]</span></div>
-                                <div class="slide"><span class="placeholder-label">[ Photo 2 ]</span></div>
-                                <div class="slide"><span class="placeholder-label">[ Photo 3 ]</span></div>
-                                <div class="slide"><span class="placeholder-label">[ Photo 4 ]</span></div>
+                                <div class="slide"><img src="images/machine-shop/1.png" alt="Machined tic-tac-toe board, view 1"></div>
+                                <div class="slide"><img src="images/machine-shop/2.png" alt="Machined tic-tac-toe board, view 2"></div>
                             </div>
                         </div>
                         <button class="slider-btn prev" type="button" aria-label="Previous image">&#8249;</button>
