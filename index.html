@@ -327,8 +327,9 @@
             transform: scale(1.3);
             z-index: 0;
         }
-        /* The real photo sits on top, fully visible (no cropping) */
-        .slide img {
+        /* The real photo/video sits on top, fully visible (no cropping) */
+        .slide img,
+        .slide video {
             position: relative;
             z-index: 1;
             width: 100%;
@@ -336,6 +337,9 @@
             object-fit: contain;
             display: block;
         }
+        /* Fallback label shows only until the video file exists */
+        .video-fallback { position: absolute; z-index: 0; }
+        .slide video { background: #0a1322; }
         .slide .placeholder-label {
             display: inline-block;
             padding: 0.4rem 0.75rem;
@@ -689,8 +693,8 @@
                     <div class="card-slider" data-slider>
                         <div class="slider-viewport">
                             <div class="slider-track">
+                                <div class="slide"><video src="images/f1-chassis/track.mp4" autoplay muted loop playsinline poster="images/f1-chassis/track-poster.jpg"></video><span class="placeholder-label video-fallback"></span>[ Add track run video &rarr; images/f1-chassis/track.mp4 ]</span></div>
                                 <div class="slide"><span class="placeholder-label">[ Insert FEA Stress Plot Image ]</span></div>
-                                <div class="slide"><span class="placeholder-label">[ Photo 2 ]</span></div>
                                 <div class="slide"><span class="placeholder-label">[ Photo 3 ]</span></div>
                                 <div class="slide"><span class="placeholder-label">[ Photo 4 ]</span></div>
                             </div>
@@ -736,9 +740,114 @@
             </div>
         </section>
 
+        <section aria-labelledby="introme-heading">
+            <div class="section-head">
+                <span class="section-index">02 / Coursework</span>
+                <h2 id="introme-heading">Intro to Mechanical Engineering</h2>
+            </div>
+            <div class="grid">
+                <!-- Intro MechE 1 -->
+                <article class="card">
+                    <div class="card-slider" data-slider>
+                        <div class="slider-viewport">
+                            <div class="slider-track">
+                                <div class="slide"><span class="placeholder-label">[ Insert Pill Dispenser Photo / CAD ]</span></div>
+                                <div class="slide"><span class="placeholder-label">[ Photo 2 ]</span></div>
+                                <div class="slide"><span class="placeholder-label">[ Photo 3 ]</span></div>
+                                <div class="slide"><span class="placeholder-label">[ Photo 4 ]</span></div>
+                            </div>
+                        </div>
+                        <button class="slider-btn prev" type="button" aria-label="Previous image">&#8249;</button>
+                        <button class="slider-btn next" type="button" aria-label="Next image">&#8250;</button>
+                        <div class="slider-dots" role="tablist" aria-label="Image navigation"></div>
+                    </div>
+                    <div class="card-meta"><span class="pill">GEARS</span><span>Kinematic Mechanism</span></div>
+                    <h3>Gearbox Pill Dispenser</h3>
+                    <p>Designed and assembled a multi-gear mechanical drive assembly in SolidWorks that dispenses pills on each crank cycle. Performed motion studies, gear ratio calculations, and physical assembly using laser-cut wood paneling, spur gears, and an integrated crank mechanism.</p>
+                    <div class="tag-list">
+                        <span class="tag">SolidWorks</span>
+                        <span class="tag">Gear Ratios</span>
+                        <span class="tag">Motion Study</span>
+                        <span class="tag">Laser Cutting</span>
+                    </div>
+                </article>
+                <!-- Intro MechE 2 -->
+                <article class="card">
+                    <div class="card-slider" data-slider>
+                        <div class="slider-viewport">
+                            <div class="slider-track">
+                                <div class="slide"><span class="placeholder-label">[ Insert Crank Flashlight Photo / CAD ]</span></div>
+                                <div class="slide"><span class="placeholder-label">[ Photo 2 ]</span></div>
+                                <div class="slide"><span class="placeholder-label">[ Photo 3 ]</span></div>
+                                <div class="slide"><span class="placeholder-label">[ Photo 4 ]</span></div>
+                            </div>
+                        </div>
+                        <button class="slider-btn prev" type="button" aria-label="Previous image">&#8249;</button>
+                        <button class="slider-btn next" type="button" aria-label="Next image">&#8250;</button>
+                        <div class="slider-dots" role="tablist" aria-label="Image navigation"></div>
+                    </div>
+                    <div class="card-meta"><span class="pill">POWER</span><span>Energy Conversion</span></div>
+                    <h3>Crank-Powered Flashlight</h3>
+                    <p>Built a hand-crank flashlight converting mechanical input into electrical output to drive an LED. Designed the geared crank-to-generator drivetrain and structural enclosure for assembly.</p>
+                    <div class="tag-list">
+                        <span class="tag">SolidWorks</span>
+                        <span class="tag">Drivetrain</span>
+                        <span class="tag">Energy Conversion</span>
+                        <span class="tag">Enclosure Design</span>
+                    </div>
+                </article>
+                <!-- Intro MechE 3 -->
+                <article class="card">
+                    <div class="card-slider" data-slider>
+                        <div class="slider-viewport">
+                            <div class="slider-track">
+                                <div class="slide"><span class="placeholder-label">[ Insert Drag Analysis Plot / Setup ]</span></div>
+                                <div class="slide"><span class="placeholder-label">[ Photo 2 ]</span></div>
+                                <div class="slide"><span class="placeholder-label">[ Photo 3 ]</span></div>
+                                <div class="slide"><span class="placeholder-label">[ Photo 4 ]</span></div>
+                            </div>
+                        </div>
+                        <button class="slider-btn prev" type="button" aria-label="Previous image">&#8249;</button>
+                        <button class="slider-btn next" type="button" aria-label="Next image">&#8250;</button>
+                        <div class="slider-dots" role="tablist" aria-label="Image navigation"></div>
+                    </div>
+                    <div class="card-meta"><span class="pill">AERO</span><span>Drag Analysis</span></div>
+                    <h3>Ball Air-Drag Analysis</h3>
+                    <p>Analyzed the aerodynamic drag of a ball oriented round-side-forward versus flat-side-forward, comparing drag behavior between the two orientations through experimental measurement and analysis.</p>
+                    <div class="tag-list">
+                        <span class="tag">Aerodynamics</span>
+                        <span class="tag">Drag Coefficient</span>
+                        <span class="tag">Data Analysis</span>
+                    </div>
+                </article>
+                <!-- Intro MechE 4 -->
+                <article class="card">
+                    <div class="card-slider" data-slider>
+                        <div class="slider-viewport">
+                            <div class="slider-track">
+                                <div class="slide"><span class="placeholder-label">[ Insert Control System CAD Model ]</span></div>
+                                <div class="slide"><span class="placeholder-label">[ Code Screenshot ]</span></div>
+                            </div>
+                        </div>
+                        <button class="slider-btn prev" type="button" aria-label="Previous image">&#8249;</button>
+                        <button class="slider-btn next" type="button" aria-label="Next image">&#8250;</button>
+                        <div class="slider-dots" role="tablist" aria-label="Image navigation"></div>
+                    </div>
+                    <div class="card-meta"><span class="pill">CONTROL</span><span>Systems Lab</span></div>
+                    <h3>Control Systems Lab</h3>
+                    <p>Developed the control code and CAD model for a control systems lab, implementing and tuning the system's response. (Code and CAD model available; no capture of the mechanism in motion.)</p>
+                    <div class="tag-list">
+                        <span class="tag">Control Systems</span>
+                        <span class="tag">CAD</span>
+                        <span class="tag">Code</span>
+                    </div>
+                </article>
+            </div>
+        </section>
+
         <section aria-labelledby="electronics-heading">
             <div class="section-head">
-                <span class="section-index">02 / Electronics</span>
+                <span class="section-index">03 / Electronics</span>
                 <h2 id="electronics-heading">Electronics &amp; Circuits Lab Work</h2>
             </div>
             <div class="grid">
@@ -843,7 +952,7 @@
 
         <section aria-labelledby="skills-heading">
             <div class="section-head">
-                <span class="section-index">03 / Toolset</span>
+                <span class="section-index">04 / Toolset</span>
                 <h2 id="skills-heading">Technical Capabilities</h2>
             </div>
             <div class="skills-list">
