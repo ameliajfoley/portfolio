@@ -340,6 +340,15 @@
         /* Fallback label shows only until the video file exists */
         .video-fallback { position: absolute; z-index: 0; }
         .slide video { background: #0a1322; }
+        /* Embedded YouTube fills the slide */
+        .slide iframe {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            height: 100%;
+            border: 0;
+            display: block;
+        }
         .slide .placeholder-label {
             display: inline-block;
             padding: 0.4rem 0.75rem;
@@ -695,10 +704,11 @@
                             <div class="slider-track">
                                 <div class="slide"><video src="images/f1-chassis/track.mp4" autoplay muted loop playsinline></video><span class="placeholder-label video-fallback">[ images/f1-chassis/track.mp4 ]</span></div>
                                 <div class="slide has-img" style="--bg:url('images/f1-chassis/1.jpg')"><img src="images/f1-chassis/1.jpg" alt="f1 chassis"></div>
-                                <div class="slide has-img" style="--bg:url('images/f1-chassis/2.jpg')"><img src="images/f1-chassis/2.jpg" alt="f1 chassis"></div>
+                                <div class="slide has-img" style="--bg:url('images/f1-chassis/2.png')"><img src="images/f1-chassis/2.png" alt="f1 chassis"></div>
                                 <div class="slide has-img" style="--bg:url('images/f1-chassis/3.png')"><img src="images/f1-chassis/3.png" alt="f1 chassis"></div>
                                 <div class="slide has-img" style="--bg:url('images/f1-chassis/4.png')"><img src="images/f1-chassis/4.png" alt="f1 chassis"></div>
-                                <div class="slide has-img" style="--bg:url('images/f1-chassis/5.png')"><img src="images/f1-chassis/5.png" alt="f1 chassis"></div>
+                                <div class="slide has-img" style="--bg:url('images/f1-chassis/5.jpg')"><img src="images/f1-chassis/5.jpg" alt="f1 chassis"></div>
+                                <div class="slide has-img" style="--bg:url('images/f1-chassis/6.png')"><img src="images/f1-chassis/6.png" alt="f1 chassis"></div>
                             </div>
                         </div>
                         <button class="slider-btn prev" type="button" aria-label="Previous image">&#8249;</button>
@@ -707,12 +717,14 @@
                     </div>
                     <div class="card-meta"><span class="pill">FEA</span><span>Structural Analysis &middot; High School</span></div>
                     <h3>Miniature F1 Aerodynamic Chassis</h3>
-                    <p>Executed structural FEA in ANSYS to verify integrity under peak acceleration forces while cutting vehicle mass. Led CAD protocols across a multi-person design team.</p>
+                    <p>Executed structural FEA in ANSYS to verify integrity under peak acceleration forces while cutting vehicle mass. Led CAD protocols across a multi-person design team. Also produced a full engineering portfolio and engineering spec sheet documenting the design.</p>
                     <div class="tag-list">
                         <span class="tag">ANSYS FEA</span>
                         <span class="tag">CFD</span>
                         <span class="tag">SolidWorks</span>
                         <span class="tag">CNC Machining</span>
+                        <span class="tag">Engineering Portfolio</span>
+                        <span class="tag">Spec Sheet</span>
                     </div>
                 </article>
                 <!-- Project 5 (high school) -->
@@ -720,10 +732,7 @@
                     <div class="card-slider" data-slider>
                         <div class="slider-viewport">
                             <div class="slider-track">
-                                <div class="slide"><span class="placeholder-label">[ Insert Autodesk Slam Model ]</span></div>
-                                <div class="slide"><span class="placeholder-label">[ Photo 2 ]</span></div>
-                                <div class="slide"><span class="placeholder-label">[ Photo 3 ]</span></div>
-                                <div class="slide"><span class="placeholder-label">[ Photo 4 ]</span></div>
+                                <div class="slide"><iframe src="https://www.youtube.com/embed/8zGF_D_nu7o?start=95" title="Autodesk Design Slam competition video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
                             </div>
                         </div>
                         <button class="slider-btn prev" type="button" aria-label="Previous image">&#8249;</button>
@@ -755,6 +764,8 @@
                             <div class="slider-track">
                                 <div class="slide has-img" style="--bg:url('images/pill-dispenser/1.png')"><img src="images/pill-dispenser/1.png" alt="pill dispenser"></div>
                                 <div class="slide has-img" style="--bg:url('images/pill-dispenser/2.png')"><img src="images/pill-dispenser/2.png" alt="pill dispenser"></div>
+                                <div class="slide has-img" style="--bg:url('images/pill-dispenser/3.png')"><img src="images/pill-dispenser/3.png" alt="pill dispenser"></div>
+                                <div class="slide has-img" style="--bg:url('images/pill-dispenser/4.png')"><img src="images/pill-dispenser/4.png" alt="pill dispenser"></div>
                             </div>
                         </div>
                         <button class="slider-btn prev" type="button" aria-label="Previous image">&#8249;</button>
@@ -779,8 +790,6 @@
                                 <div class="slide has-img" style="--bg:url('images/crank-flashlight/1.png')"><img src="images/crank-flashlight/1.png" alt="crank flashlight"></div>
                                 <div class="slide has-img" style="--bg:url('images/crank-flashlight/2.png')"><img src="images/crank-flashlight/2.png" alt="crank flashlight"></div>
                                 <div class="slide has-img" style="--bg:url('images/crank-flashlight/3.png')"><img src="images/crank-flashlight/3.png" alt="crank flashlight"></div>
-                                <div class="slide has-img" style="--bg:url('images/crank-flashlight/4.png')"><img src="images/crank-flashlight/4.png" alt="crank flashlight"></div>
-                                <div class="slide has-img" style="--bg:url('images/crank-flashlight/5.png')"><img src="images/crank-flashlight/5.png" alt="crank flashlight"></div>
                             </div>
                         </div>
                         <button class="slider-btn prev" type="button" aria-label="Previous image">&#8249;</button>
